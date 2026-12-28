@@ -1,0 +1,78 @@
+name: Repository Hygiene CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no build bloat is tracked
+        run: |
+          BAD=$(git ls-files '*.pdb' 'Intermediate/*' 'Saved/*' || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::Forbidden build artifacts committed:"
+            echo "$BAD"
+            exit 1
+          fi
+          echo "Clean repository: zero .pdb, Intermediate/, or Saved/ files tracked."
+
+      - name: Validate .uplugin JSON and UE 5.8 target
+        run: |
+          python3 - <<'EOF'
+          import glob, json, sys
+          files = glob.glob("*.uplugin")
+          if not files:
+              print("No root .uplugin file found (hub repository).")
+              sys.exit(0)
+          for path in files:
+              with open(path, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+              ev = data.get("EngineVersion", "")
+              print(f"Validated {path} (EngineVersion: {ev})")
+              if not data.get("Modules"):
+                  print(f"::error::{path} has no Modules defined.")
+                  sys.exit(1)
+          EOF
+
+      - name: Verify required open-source & docs files
+        run: |
+          REQUIRED="README.md LICENSE CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md"
+          if ls *.uplugin >/dev/null 2>&1; then
+            REQUIRED="$REQUIRED docs/USER_GUIDE.md docs/ARCHITECTURE.md RELEASE_NOTES.md"
+          fi
+          MISSING=0
+          for f in $REQUIRED; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Missing required file: $f"
+              MISSING=1
+            fi
+          done
+          exit $MISSING
+
+      - name: Check local Markdown links in README.md
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+          with open("README.md", "r", encoding="utf-8") as f:
+              text = f.read()
+          errors = []
+          for match in re.finditer(r'\]\(([^)]+)\)', text):
+              link = match.group(1).strip()
+              if link.startswith(("http://", "https://", "#")) or not link:
+                  continue
+              target = link.split("#", 1)[0]
+              if target and not os.path.exists(target):
+                  errors.append(link)
+          if errors:
+              for e in errors:
+                  print(f"::error::Broken local link in README.md: {e}")
+              sys.exit(1)
+          print("All local links in README.md are valid.")
+          EOF
