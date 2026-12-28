@@ -15,6 +15,17 @@
 - **Data-Driven Configs**: Tune offsets, warp target names, montages, and timing via `PrimaryDataAsset` assets.
 - **Pre-Compiled Win64**: Drop-in UE 5.8 `.dll` + `.modules` included at repository root.
 
+## How It Works
+
+```mermaid
+flowchart LR
+    Input["Player Input (Sprint / Jump / Crouch / Dash)"] --> CMC["UNewCharacterMovementComponent"]
+    CMC --> Mode["Vault / Mantle / Climb / WallRun / Slide / Prone / Dash"]
+    Data["PrimaryDataAssets (Offsets & Montages)"] -.-> Mode
+    Mode --> Warp["UMotionWarpingComponent"]
+    Warp --> Net["FSavedMove_New / FNewNetworkMoveData (183 bits idle)"]
+```
+
 ## Quick Install
 1. Download `CharacterLocomotionSystem-UE5.8-v1.0.0.zip` from [Releases](https://github.com/1SHAMAY1/Plugin-CharacterLocomotionSystem/releases/tag/v1.0.0) (or clone into `Plugins/CharacterLocomotionSystem/`).
 2. Enable **CharacterLocomotionSystem** and Epic's **Motion Warping** plugin under **Edit > Plugins**.
@@ -23,6 +34,7 @@
 | Guide | Description |
 | :--- | :--- |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Setup, overview BP, data assets, debugging, and tests |
+| [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | Full C++ & Blueprint API reference (signatures, access & purpose) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Movement component, network profile, and UE 5.8 fixes |
 | [CHANGELOG.md](CHANGELOG.md) | Version history and release notes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute, code style, and PR checklist |
