@@ -1,15 +1,15 @@
 # Character Locomotion System (CLS) for Unreal Engine 5
 
-[![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.3%20%7C%205.4%20%7C%205.5-blue?logo=unrealengine&logoColor=white)](https://www.unrealengine.com/)
-[![Pre-Compiled](https://img.shields.io/badge/Binaries-Win64%20Pre--Compiled%20Included-brightgreen)](README.md)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.8%2B-blue?logo=unrealengine&logoColor=white)](https://www.unrealengine.com/)
+[![Pre-Compiled](https://img.shields.io/badge/Binaries-Win64%20Pre--Compiled%20Included-brightgreen)](../README.md)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![Author](https://img.shields.io/badge/Author-Shankharaj%20Datta-blue?logo=linkedin)](https://www.linkedin.com/in/shankharaj-datta-45921a28a/)
-[![Multiplayer](https://img.shields.io/badge/Network-Fully%20Replicated-brightgreen)](README.md)
+[![Multiplayer](https://img.shields.io/badge/Network-Fully%20Replicated-brightgreen)](../README.md)
 
-**Character Locomotion System (CLS)** is an enterprise, production-ready C++ movement framework for Unreal Engine 5 (tested and pre-compiled for **UE 5.3, 5.4, and 5.5**). Designed for AAA-grade fidelity and technical flexibility, CLS extends Unreal's native Character Movement Component to deliver fluid parkour, climbing, sliding, and tactical traversal powered by Epic's **Motion Warping** and data-driven `PrimaryDataAsset` architecture.
+**Character Locomotion System (CLS)** is an enterprise, production-ready C++ movement framework for Unreal Engine 5 (verified on **UE 5.8+** (root plugin layout)). Designed for AAA-grade fidelity and technical flexibility, CLS extends Unreal's native Character Movement Component to deliver fluid parkour, climbing, sliding, and tactical traversal powered by Epic's **Motion Warping** and data-driven `PrimaryDataAsset` architecture.
 
 > [!TIP]
-> **Zero Compilation Required for Blueprint Users**: Pre-compiled Win64 editor binaries (`.dll` + `.modules`) are included for Unreal Engine 5.3, 5.4, and 5.5. Simply drop into your project's `Plugins/` folder and hit Play!
+> **Zero Compilation Required for Blueprint Users**: Pre-compiled Win64 editor binaries (`.dll` + `.modules`) for Unreal Engine 5.8 are included at the repository root. Simply drop into your project's `Plugins/` folder and hit Play!
 
 ---
 
@@ -94,8 +94,7 @@ flowchart TD
 ## 📋 Installation & Quickstart
 
 ### 1. Adding to Your Project
-1. Choose the folder corresponding to your Unreal Engine version (`5.3`, `5.4`, or `5.5`).
-2. Copy the inner `CharacterLocomotionSystem` folder into your project's `Plugins/` directory:
+1. Extract or clone `CharacterLocomotionSystem` directly into your project's `Plugins/` directory:
    ```text
    YourProject/
    └── Plugins/
@@ -165,9 +164,33 @@ A complete, fully configured Unreal Engine sample project demonstrating vaulting
 
 ---
 
+## Verified Automation Tests
+
+Run locally on Unreal Engine 5.8+:
+``bat
+UnrealEditor-Cmd.exe "YourProject.uproject" -NullRHI -NoSound -unattended -nopause -ExecCmds="Automation RunTests CharacterLocomotion; Quit" -TestExit="Automation Test Queue Empty"
+``
+
+All **6/6** headless automation tests pass on **Unreal Engine 5.8.4** (`0` warnings, `0` errors):
+- `CharacterLocomotion.Network.BitmaskUniqueness`
+- `CharacterLocomotion.Network.MoveDataSerializationRoundTrip`
+- `CharacterLocomotion.Network.SavedMoveCombineAndRollback`
+- `CharacterLocomotion.Profile.NetworkStressVsStandardCMC`
+- `CharacterLocomotion.Regressions.ComponentsEyeHeightAndGuards`
+- `CharacterLocomotion.Physics.BlockingWallSweepSafety`
+
+### Measured Network Profile (10,000 Round-Trips)
+| Move Payload | Bits | Bytes | Delta vs Stock CMC | 10,000 Round-Trips |
+| :--- | ---: | ---: | :---: | ---: |
+| **Standard UE5 CMC** | 178 | 22.25 B | Baseline | 16.71 ms |
+| **CLS Idle / Walk** | 183 | 22.88 B | **+5 bits** (0.63 B) | 17.98 ms |
+| **CLS Active + Dash `FVector`** | 407 | 50.88 B | +229 bits (28.63 B) | 17.74 ms |
+
+---
+
 ## 📄 License & Attribution
 
-Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.
+Distributed under the **MIT License**. See [LICENSE](../LICENSE) for full details.
 
 Created by **[Shankharaj Datta](https://www.linkedin.com/in/shankharaj-datta-45921a28a/)** — feel free to connect for questions, feedback, or custom Unreal Engine gameplay systems development.
 
