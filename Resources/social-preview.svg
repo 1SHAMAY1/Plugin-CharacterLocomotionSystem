@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181b" stroke-width="1"/>
+    </pattern>
+    <clipPath id="iconClip">
+      <rect x="88" y="216" width="144" height="144" rx="22"/>
+    </clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="#09090b"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect x="40" y="40" width="1200" height="560" rx="16" fill="none" stroke="#27272a" stroke-width="1.5"/>
+
+  <text x="88" y="116" fill="#a1a1aa" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3">UNREAL ESSENTIAL SUITE</text>
+  <line x1="88" y1="138" x2="1192" y2="138" stroke="#27272a" stroke-width="1"/>
+
+  <rect x="84" y="212" width="152" height="152" rx="24" fill="#1f1f1f" stroke="#3f3f46" stroke-width="2"/>
+  <image href="data:image/png;base64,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" x="88" y="216" width="144" height="144" clip-path="url(#iconClip)"/>
+
+  <text x="276" y="274" fill="#fafafa" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700">CharacterLocomotionSystem</text>
+  <text x="276" y="324" fill="#a1a1aa" font-family="Segoe UI, Arial, sans-serif" font-size="24">Replicated CMC extension: vault, mantle, climb, wall-run &amp; slide</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">
+    <rect x="276" y="360" width="128" height="44" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="340" y="388" fill="#fafafa" text-anchor="middle">UE 5.8+</text>
+
+    <rect x="420" y="360" width="222" height="44" rx="8" fill="#052e16" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="531" y="388" fill="#4ade80" text-anchor="middle">6/6 Tests Passing</text>
+
+    <rect x="658" y="360" width="148" height="44" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="732" y="388" fill="#e4e4e7" text-anchor="middle">MIT License</text>
+
+    <rect x="822" y="360" width="196" height="44" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="920" y="388" fill="#e4e4e7" text-anchor="middle">Win64 Pre-Built</text>
+  </g>
+
+  <line x1="88" y1="504" x2="1192" y2="504" stroke="#27272a" stroke-width="1"/>
+  <text x="88" y="550" fill="#71717a" font-family="Consolas, monospace" font-size="18">github.com/1SHAMAY1/Plugin-CharacterLocomotionSystem</text>
+  <text x="1192" y="550" fill="#71717a" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="end">v1.0.0  |  Pure C++ Runtime Plugin</text>
+</svg>

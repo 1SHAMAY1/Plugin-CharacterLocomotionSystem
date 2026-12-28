@@ -1,4 +1,4 @@
-﻿name: Release Plugin Packages
+﻿name: Release Plugin Package
 
 on:
   push:
@@ -15,26 +15,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Package clean per-UE-version archives
+      - name: Package clean UE 5.8 plugin archive
         run: |
           PLUGIN_NAME="${GITHUB_REPOSITORY#*/}"
           PLUGIN_NAME="${PLUGIN_NAME#Plugin-}"
-          mkdir -p dist
-          for dir in 5.*; do
-            if [ -d "$dir" ]; then
-              mkdir -p "stage/$dir"
-              rsync -av \
-                --exclude='.git' \
-                --exclude='.github' \
-                --exclude='Intermediate' \
-                --exclude='*.pdb' \
-                "$dir/" "stage/$dir/"
-              (cd "stage/$dir" && zip -r "../../dist/${PLUGIN_NAME}-UE${dir}-${GITHUB_REF_NAME}.zip" .)
-            fi
-          done
+          mkdir -p "dist/$PLUGIN_NAME"
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='Intermediate' \
+            --exclude='Saved' \
+            --exclude='*.pdb' \
+            --exclude='RELEASE_NOTES.md' \
+            --exclude='social-preview.png' \
+            --exclude='social-preview.svg' \
+            ./ "dist/$PLUGIN_NAME/"
+          (cd dist && zip -r "../${PLUGIN_NAME}-UE5.8-${GITHUB_REF_NAME}.zip" "$PLUGIN_NAME")
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.zip
-          generate_release_notes: true
+          name: "${{ github.ref_name }}"
+          body_path: RELEASE_NOTES.md
+          files: "*.zip"
+          generate_release_notes: false
