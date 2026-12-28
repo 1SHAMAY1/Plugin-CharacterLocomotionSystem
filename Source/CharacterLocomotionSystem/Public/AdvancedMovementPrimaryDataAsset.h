@@ -1,29 +1,4 @@
-/**
- * Copyright (c) 2024 [SHANKHARAJ DATTA]
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software, known as the "Soft Character Locomotion System," and associated
- * documentation files (including user manuals, API documentation, and readme files)
- * (the "Software"), to deal in the Software without restriction, including without
- * limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
- * and/or sell copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in all
- * copies or substantial portions of the Software.
- *
- * EXCEPTION: The animations included with this Software (if any) are not covered
- * under this license and may not be used, copied, modified, merged, published,
- * distributed, sublicensed, or sold without express permission from [SHANKHARAJ DATTA].
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- * SOFTWARE.
- */
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #pragma once
 
@@ -50,27 +25,39 @@ public:
 
 	UAdvancedMovementPrimaryDataAsset();
 
-	// Array of location offsets for warp targets, which represent relative positions to adjust the character's movement destination during advanced actions.
+	/**
+	 * Array of location offsets for warp targets, which represent relative positions to adjust the character's movement destination during advanced actions.
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement:Advanced")
 	TArray<FVector> WarpTargetLocationOffsets;
 
-	// Array containing the names of warp targets, used to identify specific warp locations during advanced movement sequences.
+	/**
+	 * Array containing the names of warp targets, used to identify specific warp locations during advanced movement sequences.
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement:Advanced")
 	TArray<FName> WarpTargetNames;
 
-	// Reference to an animation montage that will be played during advanced movement actions, such as dashing or vaulting.
+	/**
+	 * Reference to an animation montage that will be played during advanced movement actions, such as dashing or vaulting.
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement:Advanced")
 	UAnimMontage* AdvancedMovementMontage;
 
-	// Duration of the blend-in time when starting the advanced movement montage, defining how smoothly the montage starts.
+	/**
+	 * Duration of the blend-in time when starting the advanced movement montage, defining how smoothly the montage starts.
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement:Advanced")
 	float MontageStartDuration;
 
-	// Playback speed for the advanced movement montage, controlling the rate at which the animation plays. A higher value means a faster playback.
+	/**
+	 * Playback speed for the advanced movement montage, controlling the rate at which the animation plays. A higher value means a faster playback.
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement:Advanced")
 	float MontagePlayRate;
 
-	// Duration for blending out of the advanced movement montage when it finishes, ensuring a smooth transition back to normal movement.
+	/**
+	 * Duration for blending out of the advanced movement montage when it finishes, ensuring a smooth transition back to normal movement.
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement:Advanced")
 	float MontageBlendOutTime;
 
