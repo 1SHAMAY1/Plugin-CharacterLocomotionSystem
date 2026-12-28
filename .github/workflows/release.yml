@@ -1,0 +1,40 @@
+﻿name: Release Plugin Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package clean per-UE-version archives
+        run: |
+          PLUGIN_NAME="${GITHUB_REPOSITORY#*/}"
+          PLUGIN_NAME="${PLUGIN_NAME#Plugin-}"
+          mkdir -p dist
+          for dir in 5.*; do
+            if [ -d "$dir" ]; then
+              mkdir -p "stage/$dir"
+              rsync -av \
+                --exclude='.git' \
+                --exclude='.github' \
+                --exclude='Intermediate' \
+                --exclude='*.pdb' \
+                "$dir/" "stage/$dir/"
+              (cd "stage/$dir" && zip -r "../../dist/${PLUGIN_NAME}-UE${dir}-${GITHUB_REF_NAME}.zip" .)
+            fi
+          done
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

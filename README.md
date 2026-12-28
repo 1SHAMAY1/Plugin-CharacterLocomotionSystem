@@ -170,3 +170,7 @@ A complete, fully configured Unreal Engine sample project demonstrating vaulting
 Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.
 
 Created by **[Shankharaj Datta](https://www.linkedin.com/in/shankharaj-datta-45921a28a/)** — feel free to connect for questions, feedback, or custom Unreal Engine gameplay systems development.
+
+---
+
+> Part of the [**Unreal Essential Suite**](https://github.com/1SHAMAY1/Unreal-Essential-Suite) — [Live Web Portal & Docs](https://1shamay1.github.io/Unreal-Essential-Suite/)
